@@ -1,0 +1,53 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: example-template
+  title: Example Template with Custom Action
+  description: Template using the custom file creation action (my:custom:action)
+  tags:
+    - recommended
+    - example
+    - oldmutual
+spec:
+  owner: user:guest
+  type: service
+
+  parameters:
+    - title: File Information
+      required:
+        - filename
+        - content
+      properties:
+        filename:
+          title: Filename
+          type: string
+          description: Name of the file to create in the workspace
+          default: 'custom-file.txt'
+        content:
+          title: File Content
+          type: string
+          description: Content to write to the file
+          ui:widget: textarea
+          ui:options:
+            rows: 10
+          default: 'This file was created by my:custom:action from Old Mutual case study'
+
+  steps:
+    - id: create-file
+      name: Create Custom File
+      action: my:custom:action
+      input:
+        filename: ${{ parameters.filename }}
+        content: ${{ parameters.content }}
+
+  output:
+    text:
+      - title: Summary
+        content: |
+          ## File Created Successfully! ✅
+          
+          **Filename:** ${{ parameters.filename }}
+          
+          **Action Used:** `my:custom:action`
+          
+          The file has been created in the temporary workspace.

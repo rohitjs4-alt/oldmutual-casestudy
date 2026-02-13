@@ -1,0 +1,31 @@
+{
+  "format_version": "1.0",
+  "terraform_version": "1.5.0",
+  "resource_changes": [
+    {
+      "address": "aws_s3_bucket.logs",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "logs",
+      "change": {
+        "actions": ["update"],
+        "before": {
+          "bucket": "my-logs-bucket",
+          "tags": {
+            "Name": "logs-bucket",
+            "Environment": "production",
+            "GitCommitHash": "old123hash"
+          }
+        },
+        "after": {
+          "bucket": "my-logs-bucket",
+          "tags": {
+            "Name": "logs-bucket",
+            "Environment": "staging",
+            "GitCommitHash": "abc123def456"
+          }
+        }
+      }
+    }
+  ]
+}

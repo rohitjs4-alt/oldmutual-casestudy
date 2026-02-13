@@ -1,0 +1,43 @@
+{
+  "format_version": "1.0",
+  "terraform_version": "1.5.0",
+  "resource_changes": [
+    {
+      "address": "aws_instance.old_server",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "old_server",
+      "change": {
+        "actions": ["delete"],
+        "before": {
+          "ami": "ami-0c55b159cbfafe1f0",
+          "instance_type": "t2.micro",
+          "tags": {
+            "Name": "old-server",
+            "Environment": "production"
+          }
+        },
+        "after": null
+      }
+    },
+    {
+      "address": "aws_instance.new_server",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "new_server",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "ami": "ami-0c55b159cbfafe1f0",
+          "instance_type": "t3.micro",
+          "tags": {
+            "Name": "new-server",
+            "Environment": "production",
+            "GitCommitHash": "abc123def456"
+          }
+        }
+      }
+    }
+  ]
+}
